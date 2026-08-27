@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Recipe World</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+                url("images/cooking-bg.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg,#ff7043,#ffb347);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #d35400;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff5722;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 7px;
+            background: #ff7043;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #d35400;
+        }
+
+        #recipe {
+            padding: 20px;
+            background: #fff3e0;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        #clock {
+            font-size: 35px;
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        #message {
+            font-size: 20px;
+            color: #27ae60;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        #pan {
+            width: 80px;
+            height: 80px;
+            background: #ff7043;
+            border-radius: 50%;
+            position: relative;
+            margin: 20px;
+            left: 0;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.85);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 Delicious Recipe World</h1>
+    <p>Cook • Taste • Enjoy</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Recipes</a>
+    <a href="#">Chefs</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- Style Changing Section -->
+
+    <div class="box">
+
+        <h2 id="title">🍕 Italian Pizza</h2>
+
+        <p id="recipe">
+            Delicious homemade pizza with cheese and fresh vegetables.
+        </p>
+
+        <button onclick="changeStyle()">
+            Change Style
+        </button>
+
+        <button onclick="hideRecipe()">
+            Hide Recipe
+        </button>
+
+        <button onclick="showRecipe()">
+            Show Recipe
+        </button>
+
+    </div>
+
+
+    <!-- Digital Clock -->
+
+    <div class="box">
+
+        <h2>⏰ Cooking Clock</h2>
+
+        <p id="clock">00:00:00</p>
+
+        <p>Current date and time</p>
+
+    </div>
+
+
+    <!-- Cooking Message -->
+
+    <div class="box">
+
+        <h2>👨‍🍳 Cooking Status</h2>
+
+        <p id="message">Preparing your recipe...</p>
+
+        <button onclick="startCooking()">
+            Start Cooking
+        </button>
+
+    </div>
+
+
+    <!-- Animation -->
+
+    <div class="box">
+
+        <h2>🍳 Cooking Animation</h2>
+
+        <div id="pan"></div>
+
+        <button onclick="startAnimation()">
+            Start Animation
+        </button>
+
+        <button onclick="stopAnimation()">
+            Stop Animation
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>📧 recipe@gmail.com</p>
+
+    <p>📞 +91 9876543210</p>
+
+    <p>© 2026 Delicious Recipe World</p>
+
+</footer>
+
+
+<script>
+
+    /* Changing Styles */
+
+    function changeStyle() {
+
+        var title = document.getElementById("title");
+
+        title.style.color = "#e74c3c";
+        title.style.fontSize = "40px";
+        title.style.textShadow = "3px 3px 5px gray";
+
+    }
+
+
+    /* Hide Recipe */
+
+    function hideRecipe() {
+
+        document.getElementById("recipe")
+        .style.display = "none";
+
+    }
+
+
+    /* Show Recipe */
+
+    function showRecipe() {
+
+        document.getElementById("recipe")
+        .style.display = "block";
+
+    }
+
+
+    /* Digital Clock using Date Object */
+
+    function displayClock() {
+
+        var d = new Date();
+
+        var h = d.getHours();
+        var m = d.getMinutes();
+        var s = d.getSeconds();
+
+        document.getElementById("clock").innerHTML =
+            h + ":" + m + ":" + s;
+
+    }
+
+    setInterval(displayClock, 1000);
+
+
+    /* setTimeout Example */
+
+    function startCooking() {
+
+        document.getElementById("message").innerHTML =
+            "🔥 Cooking started...";
+
+        setTimeout(function() {
+
+            document.getElementById("message").innerHTML =
+                "🍽 Your recipe is ready! Enjoy!";
+
+        }, 5000);
+
+    }
+
+
+    /* Animation */
+
+    var position = 0;
+    var animation;
+
+    function startAnimation() {
+
+        animation = setInterval(movePan, 20);
+
+    }
+
+    function movePan() {
+
+        var pan = document.getElementById("pan");
+
+        if (position >= 700) {
+
+            clearInterval(animation);
+
+        }
+        else {
+
+            position++;
+
+            pan.style.left = position + "px";
+
+        }
+
+    }
+
+
+    /* Stop Animation */
+
+    function stopAnimation() {
+
+        clearInterval(animation);
+
+    }
+
+</script>
+
+</body>
+</html>
